@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960" role="img" aria-labelledby="title desc">
+  <title id="title">Super Agent Phase 3 Architecture and Task Graph</title>
+  <desc id="desc">White background graph showing Supervisor, Task Graph, Capability Registry, CAU Process Agent, SKKU Robot Agent, Twinverse FastMCP, artifacts, shared state, and plan-only safety boundary.</desc>
+  <defs>
+    <style>
+      .bg{fill:#fff}.border{fill:none;stroke:#d9e2ec;stroke-width:2}
+      .title{font:700 34px "Segoe UI",Arial,sans-serif;fill:#102a43}
+      .subtitle{font:400 17px "Segoe UI",Arial,sans-serif;fill:#52606d}
+      .section{font:700 20px "Segoe UI",Arial,sans-serif;fill:#102a43}
+      .box-title{font:700 17px "Segoe UI",Arial,sans-serif;fill:#102a43}
+      .box-sub{font:500 14px "Segoe UI",Arial,sans-serif;fill:#334e68}
+      .text{font:400 14px "Segoe UI",Arial,sans-serif;fill:#486581}
+      .small{font:400 12px "Segoe UI",Arial,sans-serif;fill:#627d98}
+      .mono{font:500 12px "Consolas","Courier New",monospace;fill:#334e68}
+      .panel{fill:#f8fbff;stroke:#d9e2ec;stroke-width:1.5}
+      .start{fill:#e6f0ff;stroke:#9fb3c8;stroke-width:1.5}
+      .supervisor{fill:#e0f2fe;stroke:#0284c7;stroke-width:2}
+      .planner{fill:#f0f9ff;stroke:#38bdf8;stroke-width:1.8}
+      .registry{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:1.8}
+      .cau{fill:#ecfdf5;stroke:#22c55e;stroke-width:2}
+      .skku{fill:#fff7ed;stroke:#f97316;stroke-width:2}
+      .artifact{fill:#fff;stroke:#cbd5e1;stroke-width:1.8}
+      .transformer{fill:#fefce8;stroke:#eab308;stroke-width:1.8}
+      .state{fill:#eef2ff;stroke:#6366f1;stroke-width:2}
+      .mcp{fill:#fdf2f8;stroke:#db2777;stroke-width:1.8}
+      .arrow{stroke:#486581;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .blue{stroke:#0284c7;marker-end:url(#arrow-blue)}
+      .green{stroke:#16a34a;marker-end:url(#arrow-green)}
+      .orange{stroke:#ea580c;marker-end:url(#arrow-orange)}
+      .purple{stroke:#7c3aed;marker-end:url(#arrow-purple)}
+      .dashed{stroke-dasharray:7 6}
+      .badge{fill:#fff;stroke:#d9e2ec;stroke-width:1}.badge-text{font:600 12px "Segoe UI",Arial,sans-serif;fill:#334e68}
+      .status{font:600 13px "Segoe UI",Arial,sans-serif;fill:#102a43}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#486581"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#0284c7"/></marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#16a34a"/></marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#ea580c"/></marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/></marker>
+  </defs>
+
+  <rect class="bg" width="1400" height="960"/>
+  <rect class="border" x="24" y="24" width="1352" height="912" rx="18"/>
+
+  <text class="title" x="58" y="74">Super Agent Phase 3 Architecture Graph</text>
+  <text class="subtitle" x="58" y="106">Supervisor → Task Graph → Capability Registry → CAU/SKKU A2A Agents → Shared Task State</text>
+
+  <rect class="panel" x="58" y="135" width="1284" height="74" rx="14"/>
+  <text class="text" x="86" y="165">• User sends one WorkflowRequest to Supervisor; CAU and SKKU are not called directly by the user.</text>
+  <text class="text" x="86" y="188">• Supervisor resolves capabilities dynamically and delegates through A2A only.</text>
+  <text class="text" x="755" y="165">• T2 depends on T1; SKKU is blocked if CAU fails.</text>
+  <text class="text" x="755" y="188">• SKKU receives plan_only requests; physical execution is not triggered.</text>
+
+  <rect class="start" x="613" y="235" width="174" height="48" rx="24"/>
+  <text class="box-title" x="671" y="265">Start</text>
+
+  <rect class="supervisor" x="522" y="315" width="356" height="78" rx="16"/>
+  <text class="box-title" x="622" y="346">Supervisor :9000</text>
+  <text class="box-sub" x="578" y="371">WorkflowRequest / global_task_id owner</text>
+
+  <rect class="planner" x="112" y="450" width="286" height="100" rx="16"/>
+  <text class="box-title" x="178" y="482">DeterministicPilotPlanner</text>
+  <text class="text" x="142" y="509">Creates fixed pilot task graph</text>
+  <text class="mono" x="142" y="533">T1 process_planning → T2 robot_path_planning</text>
+
+  <rect class="planner" x="448" y="450" width="286" height="100" rx="16"/>
+  <text class="box-title" x="543" y="482">TaskGraph</text>
+  <text class="text" x="478" y="509">Tracks dependencies and status</text>
+  <text class="mono" x="478" y="533">global_task_id ≠ A2A task.id</text>
+
+  <rect class="registry" x="784" y="450" width="286" height="100" rx="16"/>
+  <text class="box-title" x="855" y="482">Capability Registry</text>
+  <text class="text" x="814" y="509">YAML-based capability lookup</text>
+  <text class="mono" x="814" y="533">capability → AgentEndpoint</text>
+
+  <rect class="state" x="1120" y="450" width="184" height="100" rx="16"/>
+  <text class="box-title" x="1160" y="482">Shared State</text>
+  <text class="text" x="1148" y="509">tasks</text>
+  <text class="text" x="1148" y="532">artifacts</text>
+
+  <line class="arrow blue" x1="700" y1="283" x2="700" y2="315"/>
+  <path class="arrow blue" d="M700 393 C700 430 255 420 255 450"/>
+  <line class="arrow blue" x1="398" y1="500" x2="448" y2="500"/>
+  <line class="arrow blue" x1="734" y1="500" x2="784" y2="500"/>
+  <line class="arrow purple" x1="1070" y1="500" x2="1120" y2="500"/>
+
+  <rect class="panel" x="1074" y="235" width="230" height="170" rx="18"/>
+  <text class="section" x="1114" y="270">Task Status</text>
+  <circle cx="1112" cy="304" r="10" fill="#fff" stroke="#0284c7" stroke-width="6"/>
+  <text class="status" x="1135" y="309">Pending</text>
+  <circle cx="1112" cy="339" r="10" fill="#fff" stroke="#65a30d" stroke-width="6"/>
+  <text class="status" x="1135" y="344">Running</text>
+  <circle cx="1112" cy="374" r="10" fill="#16a34a"/>
+  <path d="M1106 374 l5 5 l9 -12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="status" x="1135" y="379">Completed</text>
+  <circle cx="1112" cy="392" r="10" fill="#ef4444"/>
+  <path d="M1107 387 l10 10 M1117 387 l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text class="status" x="1135" y="397">Blocked</text>
+
+  <text class="section" x="74" y="620">T1. Process Planning</text>
+  <rect class="cau" x="74" y="642" width="330" height="142" rx="18"/>
+  <text class="box-title" x="112" y="677">CAU Process Agent :9002</text>
+  <text class="box-sub" x="112" y="704">capability: process_planning</text>
+  <text class="text" x="112" y="734">• 공정 계획 생성</text>
+  <text class="text" x="112" y="758">• 설비와 공정 순서 결정</text>
+  <rect class="badge" x="278" y="664" width="92" height="28" rx="14"/>
+  <text class="badge-text" x="303" y="683">A2A only</text>
+
+  <rect class="artifact" x="456" y="642" width="282" height="142" rx="18"/>
+  <text class="box-title" x="502" y="677">ProcessPlanArtifact</text>
+  <text class="text" x="492" y="707">• part_id: Part_A</text>
+  <text class="text" x="492" y="731">• machine_id: Machine_01</text>
+  <text class="text" x="492" y="755">• operations: load / machining / unload</text>
+
+  <rect class="transformer" x="790" y="642" width="252" height="142" rx="18"/>
+  <text class="box-title" x="850" y="677">Task Transformer</text>
+  <text class="text" x="824" y="707">ProcessPlanArtifact</text>
+  <text class="text" x="878" y="731">↓</text>
+  <text class="text" x="824" y="755">RobotTaskRequest</text>
+
+  <rect class="panel" x="1094" y="642" width="210" height="142" rx="18"/>
+  <text class="box-title" x="1138" y="675">Safety Policy</text>
+  <text class="text" x="1124" y="706">execution_mode:</text>
+  <text class="mono" x="1124" y="730">plan_only</text>
+  <text class="text" x="1124" y="756">No physical robot</text>
+
+  <line class="arrow green" x1="404" y1="713" x2="456" y2="713"/>
+  <line class="arrow green" x1="738" y1="713" x2="790" y2="713"/>
+  <path class="arrow green" d="M905 550 C870 600 404 610 312 642"/>
+  <text class="small" x="542" y="595">resolve("process_planning") → cau_process</text>
+
+  <text class="section" x="74" y="840">T2. Robot Path Planning</text>
+  <rect class="skku" x="74" y="862" width="330" height="58" rx="18"/>
+  <text class="box-title" x="112" y="896">SKKU Robot Agent :9001</text>
+  <text class="box-sub" x="112" y="916">capability: robot_path_planning</text>
+
+  <rect class="mcp" x="456" y="842" width="282" height="78" rx="18"/>
+  <text class="box-title" x="512" y="875">Twinverse FastMCP</text>
+  <text class="box-sub" x="526" y="900">http://127.0.0.1:8000/mcp</text>
+
+  <rect class="artifact" x="790" y="842" width="252" height="78" rx="18"/>
+  <text class="box-title" x="836" y="875">RobotPlanArtifact</text>
+  <text class="text" x="824" y="900">path_id / validation / plan_only</text>
+
+  <rect class="state" x="1094" y="842" width="210" height="78" rx="18"/>
+  <text class="box-title" x="1126" y="875">Workflow Completed</text>
+  <text class="text" x="1130" y="900">status: completed</text>
+
+  <path class="arrow dashed" d="M916 784 C916 823 239 812 239 862"/>
+  <text class="small" x="430" y="821">T2 depends_on T1; blocked if T1 fails</text>
+  <path class="arrow orange" d="M965 550 C1005 660 465 810 312 862"/>
+  <text class="small" x="620" y="806">resolve("robot_path_planning") → skku_robot</text>
+  <line class="arrow orange" x1="404" y1="891" x2="456" y2="881"/>
+  <line class="arrow orange" x1="738" y1="881" x2="790" y2="881"/>
+  <line class="arrow purple" x1="1042" y1="881" x2="1094" y2="881"/>
+</svg>
